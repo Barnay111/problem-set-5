@@ -3,13 +3,14 @@ import re
 with open("mailbox.txt", "r", encoding="utf-8") as file:
     lines = file.readlines()
 
-ips = []
+unique_ips = set()
 for line in lines:
     if line.startswith("Received:"):
         found = re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", line)
-        ips.extend(found)
+        unique_ips.update(found)
 
-result_lines = [f"Найдено IP-адресов: {len(ips)}"] + ips
+sorted_ips = sorted(unique_ips)
+result_lines = [f"Уникальных IP-адресов: {len(sorted_ips)}"] + sorted_ips
 output_text = "\n".join(result_lines)
 
 print(output_text)
