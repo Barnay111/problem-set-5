@@ -1,7 +1,3 @@
-"""PS5, задача 3: количество писем в mailbox.txt.
-
-Каждое письмо начинается строкой "From адрес дата" (без двоеточия).
-"""
 import re
 
 from mailbox_core import CountMatching, run_task

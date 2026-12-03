@@ -1,4 +1,3 @@
-"""Тесты задач на данных в памяти (источник и приёмник подменяются — DIP)."""
 from mailbox_core import TaskRunner
 from task1 import SENDER_ACCOUNTS
 from task3 import COUNT_MESSAGES
