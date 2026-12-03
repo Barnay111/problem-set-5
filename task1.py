@@ -11,8 +11,7 @@ SENDER = re.compile(r"^From: (?P<user>[^@\s]+)@\S+", re.MULTILINE)
 
 def main() -> None:
     users = [match["user"] for match in SENDER.finditer(load_mailbox())]
-    rows = [f"{number:>2}. {user}" for number, user in enumerate(users, start=1)]
-    save_report(1, f"Аккаунтов в заголовках From: {len(users)}", rows)
+    save_report(f"Аккаунтов в заголовках From: {len(users)}", users)
 
 
 if __name__ == "__main__":

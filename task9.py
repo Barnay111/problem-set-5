@@ -18,7 +18,7 @@ def main() -> None:
         for line in RECEIVED_LINE.findall(load_mailbox())
         for address in IP_ADDRESS.findall(line)
     ]
-    save_report(9, f"IP-адресов в заголовках Received: {len(addresses)}", addresses)
+    save_report(f"IP-адресов в заголовках Received: {len(addresses)}", addresses)
 
 
 if __name__ == "__main__":

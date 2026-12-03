@@ -11,8 +11,7 @@ SENDER_DOMAIN = re.compile(r"^From: \S+?@(?P<domain>[\w.-]+)", re.MULTILINE)
 
 def main() -> None:
     domains = [match["domain"] for match in SENDER_DOMAIN.finditer(load_mailbox())]
-    rows = [f"{number:>2}. {domain}" for number, domain in enumerate(domains, start=1)]
-    save_report(4, f"Доменов в заголовках From: {len(domains)}", rows)
+    save_report(f"Доменов в заголовках From: {len(domains)}", domains)
 
 
 if __name__ == "__main__":
