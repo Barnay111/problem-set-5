@@ -1,18 +1,10 @@
-"""PS5, задача 1: имена аккаунтов отправителей из заголовков "From:".
+"""PS5, задача 1: имена аккаунтов отправителей из поля "From:".
 
-Имя аккаунта — часть адреса до знака @.
+From: wagnermr@iupui.edu -> wagnermr
 """
-import re
+from mailbox_core import RegexExtractor, run_task
 
-from mailtools import load_mailbox, save_report
-
-SENDER = re.compile(r"^From: (?P<user>[^@\s]+)@\S+", re.MULTILINE)
-
-
-def main() -> None:
-    users = [match["user"] for match in SENDER.finditer(load_mailbox())]
-    save_report(f"Аккаунтов в заголовках From: {len(users)}", users)
-
+SENDER_ACCOUNTS = RegexExtractor(r"^From: ([^@\s]+)@", title="Аккаунтов отправителей")
 
 if __name__ == "__main__":
-    main()
+    run_task(SENDER_ACCOUNTS)

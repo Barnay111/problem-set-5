@@ -1,18 +1,10 @@
-"""PS5, задача 4: домены отправителей из заголовков "From:".
+"""PS5, задача 4: домены отправителей из поля "From:".
 
-Домен — часть адреса после знака @.
+From: wagnermr@iupui.edu -> iupui.edu
 """
-import re
+from mailbox_core import RegexExtractor, run_task
 
-from mailtools import load_mailbox, save_report
-
-SENDER_DOMAIN = re.compile(r"^From: \S+?@(?P<domain>[\w.-]+)", re.MULTILINE)
-
-
-def main() -> None:
-    domains = [match["domain"] for match in SENDER_DOMAIN.finditer(load_mailbox())]
-    save_report(f"Доменов в заголовках From: {len(domains)}", domains)
-
+SENDER_DOMAINS = RegexExtractor(r"^From: \S+?@([\w.-]+)", title="Доменов отправителей")
 
 if __name__ == "__main__":
-    main()
+    run_task(SENDER_DOMAINS)

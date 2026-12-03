@@ -1,0 +1,28 @@
+Доменов в заголовках From: 27
+ 1. uct.ac.za
+ 2. media.berkeley.edu
+ 3. umich.edu
+ 4. iupui.edu
+ 5. umich.edu
+ 6. iupui.edu
+ 7. iupui.edu
+ 8. iupui.edu
+ 9. umich.edu
+10. umich.edu
+11. umich.edu
+12. umich.edu
+13. iupui.edu
+14. umich.edu
+15. caret.cam.ac.uk
+16. gmail.com
+17. uct.ac.za
+18. uct.ac.za
+19. uct.ac.za
+20. uct.ac.za
+21. uct.ac.za
+22. media.berkeley.edu
+23. media.berkeley.edu
+24. media.berkeley.edu
+25. iupui.edu
+26. iupui.edu
+27. iupui.edu
