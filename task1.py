@@ -1,13 +1,19 @@
+"""PS5, задача 1: имена аккаунтов отправителей из заголовков "From:".
+
+Имя аккаунта — часть адреса до знака @.
+"""
 import re
 
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    content = file.read()
+from mailtools import load_mailbox, save_report
 
-accounts = re.findall(r"^From:\s*([a-zA-Z0-9._-]+)@", content, re.MULTILINE)
+SENDER = re.compile(r"^From: (?P<user>[^@\s]+)@\S+", re.MULTILINE)
 
-result_lines = [f"Найдено аккаунтов: {len(accounts)}"] + accounts
-output_text = "\n".join(result_lines)
 
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+def main() -> None:
+    users = [match["user"] for match in SENDER.finditer(load_mailbox())]
+    rows = [f"{number:>2}. {user}" for number, user in enumerate(users, start=1)]
+    save_report(1, f"Аккаунтов в заголовках From: {len(users)}", rows)
+
+
+if __name__ == "__main__":
+    main()

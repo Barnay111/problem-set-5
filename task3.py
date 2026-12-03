@@ -1,25 +1,24 @@
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    lines = file.readlines()
+"""PS5, задача 3: сколько писем в архиве и сколько строк в каждом.
 
-emails_line_counts = []
-current_count = 0
+Архив режется на письма регулярным выражением: разрез ставится
+перед каждой строкой, которая начинается с "From ".
+"""
+import re
 
-for line in lines:
-    if line.startswith("From "):
-        if current_count > 0:
-            emails_line_counts.append(current_count)
-        current_count = 1
-    elif current_count > 0:
-        current_count += 1
+from mailtools import load_mailbox, save_report
 
-if current_count > 0:
-    emails_line_counts.append(current_count)
+MESSAGE_START = re.compile(r"^(?=From )", re.MULTILINE)
 
-result_lines = [f"Всего писем: {len(emails_line_counts)}"]
-for idx, count in enumerate(emails_line_counts, start=1):
-    result_lines.append(f"Письмо #{idx}: {count} строк")
 
-output_text = "\n".join(result_lines)
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+def main() -> None:
+    chunks = MESSAGE_START.split(load_mailbox())
+    messages = [chunk for chunk in chunks if chunk.startswith("From ")]
+    rows = [
+        f"письмо {number:>2}: {len(message.splitlines())} строк"
+        for number, message in enumerate(messages, start=1)
+    ]
+    save_report(3, f"Писем в архиве: {len(messages)}", rows)
+
+
+if __name__ == "__main__":
+    main()

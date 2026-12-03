@@ -1,17 +1,25 @@
+"""PS5, задача 9: IP-адреса из заголовков "Received:".
+
+Регулярное выражение принимает только настоящие октеты 0–255,
+поэтому строки вроде 999.1.1.1 адресом не считаются.
+"""
 import re
 
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    lines = file.readlines()
+from mailtools import load_mailbox, save_report
 
-ips = []
-for line in lines:
-    if line.startswith("Received:"):
-        found = re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", line)
-        ips.extend(found)
+OCTET = r"(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
+IP_ADDRESS = re.compile(rf"(?<![\d.]){OCTET}(?:\.{OCTET}){{3}}(?!\.?\d)")
+RECEIVED_LINE = re.compile(r"^Received:.*$", re.MULTILINE)
 
-result_lines = [f"Найдено IP-адресов: {len(ips)}"] + ips
-output_text = "\n".join(result_lines)
 
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+def main() -> None:
+    addresses = [
+        address
+        for line in RECEIVED_LINE.findall(load_mailbox())
+        for address in IP_ADDRESS.findall(line)
+    ]
+    save_report(9, f"IP-адресов в заголовках Received: {len(addresses)}", addresses)
+
+
+if __name__ == "__main__":
+    main()

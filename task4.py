@@ -1,13 +1,19 @@
+"""PS5, задача 4: домены отправителей из заголовков "From:".
+
+Домен — часть адреса после знака @.
+"""
 import re
 
-with open("mailbox.txt", "r", encoding="utf-8") as file:
-    content = file.read()
+from mailtools import load_mailbox, save_report
 
-domains = re.findall(r"^From:\s*[a-zA-Z0-9._-]+@([a-zA-Z0-9.-]+)", content, re.MULTILINE)
+SENDER_DOMAIN = re.compile(r"^From: \S+?@(?P<domain>[\w.-]+)", re.MULTILINE)
 
-result_lines = [f"Найдено доменов: {len(domains)}"] + domains
-output_text = "\n".join(result_lines)
 
-print(output_text)
-with open("output.txt", "w", encoding="utf-8") as out:
-    out.write(output_text + "\n")
+def main() -> None:
+    domains = [match["domain"] for match in SENDER_DOMAIN.finditer(load_mailbox())]
+    rows = [f"{number:>2}. {domain}" for number, domain in enumerate(domains, start=1)]
+    save_report(4, f"Доменов в заголовках From: {len(domains)}", rows)
+
+
+if __name__ == "__main__":
+    main()
